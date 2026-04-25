@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thilina Nethsara | World Class Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-cyan: #00f2ff;
+            --neon-blue: #0062ff;
+            --dark-bg: #020205;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 50% -20%, #101030 0%, #020205 80%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%; max-width: 550px;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 30px;
+        }
+        .glow-btn {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .glow-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px var(--neon-cyan); }
+
+        /* Profile Header */
+        header { text-align: center; margin-bottom: 50px; }
+        .pfp-outer {
+            width: 130px; height: 130px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.2);
+            position: relative;
+        }
+        .pfp-inner {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: #000;
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .pfp-inner img { width: 100%; height: 100%; object-fit: cover; }
+        .pfp-inner i { font-size: 50px; color: var(--neon-cyan); }
+
+        h1 { font-family: 'Syncopate', sans-serif; font-size: 22px; letter-spacing: 3px; color: #fff; margin-bottom: 5px; }
+        .job-title { font-size: 10px; color: var(--neon-cyan); letter-spacing: 4px; font-weight: 700; opacity: 0.8; }
+
+        /* Project Cards */
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 35px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+        .card:hover { border-color: var(--neon-cyan); transform: translateY(-5px); }
+
+        .card h2 { font-size: 20px; margin-bottom: 10px; color: var(--neon-cyan); }
+        .card p { font-size: 13px; color: #aaa; line-height: 1.6; margin-bottom: 20px; }
+
+        .action-link {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+            color: #000; text-decoration: none;
+            padding: 12px 25px; border-radius: 50px;
+            font-size: 12px; font-weight: 700;
+            text-transform: uppercase; margin-bottom: 25px;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: flex; gap: 15px; overflow-x: auto;
+            padding-bottom: 10px; scrollbar-width: none;
+        }
+        .gallery::-webkit-scrollbar { display: none; }
+        .gallery img {
+            height: 250px; min-width: 180px;
+            border-radius: 20px; object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        /* Admin Controls */
+        .admin-meta {
+            margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);
+            display: flex; gap: 15px;
+        }
+        .edit-tag { color: #ffcc00; cursor: pointer; font-size: 11px; font-weight: bold; }
+        .del-tag { color: #ff4444; cursor: pointer; font-size: 11px; font-weight: bold; }
+
+        /* Contact Box */
+        .contact-box {
+            margin-top: 60px; padding: 30px;
+            background: linear-gradient(to bottom, rgba(0, 242, 255, 0.05), transparent);
+            border-radius: 40px; border: 1px solid var(--border); text-align: center;
+        }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .c-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 15px; border-radius: 20px; text-decoration: none; font-size: 13px; font-weight: 600;
+            transition: 0.3s; border: 1px solid var(--border);
+        }
+        .wa { background: #25D366; color: #fff; grid-column: span 2; border: none; }
+        .cl { background: #fff; color: #000; }
+        .em { background: var(--glass); color: #fff; }
+
+        /* Modals */
+        .modal {
+            display: none; position: fixed; inset: 0; z-index: 1000;
+            background: rgba(0,0,0,0.95); backdrop-filter: blur(20px);
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .modal-box {
+            background: #080810; border: 1px solid var(--neon-cyan);
+            border-radius: 35px; padding: 35px; width: 100%; max-width: 450px;
+            max-height: 90vh; overflow-y: auto;
+        }
+        input, textarea {
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            background: #111; border: 1px solid #333; color: #fff; border-radius: 15px;
+            outline: none; font-size: 14px;
+        }
+        input:focus { border-color: var(--neon-cyan); }
+        .save-btn {
+            width: 100%; padding: 16px; background: var(--neon-cyan); color: #000;
+            border: none; border-radius: 50px; font-weight: 700; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .lang-si { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-bar">
+            <button class="glow-btn" onclick="toggleLang()" id="l-btn">සිංහල / EN</button>
+            <button class="glow-btn" id="adm-btn" onclick="openAdmin()"><i class="fas fa-lock"></i> LOGIN</button>
+        </div>
+
+        <header>
+            <div class="pfp-outer">
+                <div class="pfp-inner" id="main-pfp">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
+            </div>
+            <h1>THILINA NETHSARA</h1>
+            <p class="job-title">MOBILE SYSTEM DEVELOPER</p>
+        </header>
+
+        <div id="content-area"></div>
+
+        <div class="contact-box">
+            <h3 class="lang-en">LETS WORK TOGETHER</h3>
+            <h3 class="lang-si">වැඩක් කරගමුද?</h3>
+            <div class="contact-grid">
+                <a href="https://wa.me/94703439646" class="c-btn wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="tel:+94703439646" class="c-btn cl"><i class="fas fa-phone"></i> Call Me</a>
+                <a href="mailto:thilinanethsara2009@gmail.com" class="c-btn em"><i class="fas fa-envelope"></i> Email</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-box">
+            <h2 style="margin-bottom:20px; color:var(--neon-cyan)">Admin Access</h2>
+            <input type="password" id="pass-field" placeholder="Enter System Password">
+            <button class="save-btn" onclick="checkPass()">Unlock</button>
+        </div>
+    </div>
+
+    <div id="form-modal" class="modal">
+        <div class="modal-box">
+            <h2 id="m-title" style="margin-bottom:20px; color:var(--neon-cyan)">New Project</h2>
+            
+            <p style="font-size:11px; color:var(--neon-cyan); margin-bottom:5px;">Change Profile Photo:</p>
+            <input type="file" accept="image/*" onchange="setPFP(this)">
+            <hr style="border:0; border-top:1px solid #222; margin-bottom:20px;">
+
+            <input type="text" id="f-title" placeholder="Project Name">
+            <textarea id="f-en" placeholder="Description (English)" rows="3"></textarea>
+            <textarea id="f-si" placeholder="විස්තරය (සිංහල)" rows="3"></textarea>
+            
+            <p style="font-size:11px; color:var(--neon-cyan); margin-bottom:5px;">Website Link (Netlify/Live):</p>
+            <input type="text" id="f-link" placeholder="https://example.netlify.app">
+
+            <p style="font-size:11px; color:var(--neon-cyan); margin-bottom:5px;">Project Photos (Max 3):</p>
+            <input type="file" id="f-imgs" multiple accept="image/*" onchange="previewFiles(this)">
+            <div id="pre-area" style="display:flex; gap:5px; margin:15px 0;"></div>
+
+            <button class="save-btn" onclick="saveWork()">Save Changes</button>
+            <button onclick="closeModals()" style="background:none; border:none; color:#666; width:100%; margin-top:20px; cursor:pointer;">Exit</button>
+        </div>
+    </div>
+
+    <script>
+        const MASTER = "Thilina2009@";
+        const DB = "thilina_ultimate_v1";
+        
+        let data = JSON.parse(localStorage.getItem(DB)) || [];
+        let pfp = localStorage.getItem('thilina_pfp_v1') || "";
+        let editIdx = -1;
+        let tempFiles = [];
+        let is_admin = false;
+
+        window.onload = draw;
+
+        function draw() {
+            // Profile Pic
+            const pArea = document.getElementById('main-pfp');
+            if(pfp) pArea.innerHTML = `<img src="${pfp}">`;
+
+            // Projects
+            const list = document.getElementById('content-area');
+            list.innerHTML = '';
+            
+            data.forEach((p, i) => {
+                list.innerHTML += `
+                    <div class="card">
+                        <h2>${p.title}</h2>
+                        <p class="lang-en">${p.en}</p>
+                        <p class="lang-si">${p.si}</p>
+                        
+                        <a href="${p.link}" target="_blank" class="action-link">
+                            Go to Project <i class="fas fa-external-link-alt"></i>
+                        </a>
+
+                        <div class="gallery">
+                            ${p.imgs.map(src => `<img src="${src}">`).join('')}
+                        </div>
+
+                        ${is_admin ? `
+                            <div class="admin-meta">
+                                <span class="edit-tag" onclick="openForm(${i})">EDIT</span>
+                                <span class="del-tag" onclick="delWork(${i})">DELETE</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            updateUI(document.getElementById('l-btn').innerText.includes("English"));
+        }
+
+        function openAdmin() { 
+            if(is_admin) openForm(); 
+            else document.getElementById('login-modal').style.display = 'flex'; 
+        }
+
+        function checkPass() {
+            if(document.getElementById('pass-field').value === MASTER) {
+                is_admin = true;
+                closeModals();
+                document.getElementById('adm-btn').innerHTML = '<i class="fas fa-plus"></i> ADD WORK';
+                draw();
+                openForm();
+            } else { alert("Error!"); }
+        }
+
+        function setPFP(input) {
+            const r = new FileReader();
+            r.onload = e => {
+                pfp = e.target.result;
+                localStorage.setItem('thilina_pfp_v1', pfp);
+                draw();
+            };
+            r.readAsDataURL(input.files[0]);
+        }
+
+        function previewFiles(input) {
+            tempFiles = [];
+            const pre = document.getElementById('pre-area');
+            pre.innerHTML = '';
+            Array.from(input.files).slice(0, 3).forEach(f => {
+                const r = new FileReader();
+                r.onload = e => {
+                    tempFiles.push(e.target.result);
+                    const i = document.createElement('img');
+                    i.src = e.target.result; i.style.width="40px"; i.style.height="40px"; i.style.borderRadius="8px";
+                    pre.appendChild(i);
+                };
+                r.readAsDataURL(f);
+            });
+        }
+
+        function saveWork() {
+            const pObj = {
+                title: document.getElementById('f-title').value,
+                en: document.getElementById('f-en').value,
+                si: document.getElementById('f-si').value,
+                link: document.getElementById('f-link').value,
+                imgs: tempFiles
+            };
+            if(!pObj.title || !pObj.link) return alert("Title and Link are required!");
+            
+            if(editIdx > -1) data[editIdx] = pObj;
+            else data.push(pObj);
+
+            localStorage.setItem(DB, JSON.stringify(data));
+            draw();
+            closeModals();
+        }
+
+        function openForm(idx = -1) {
+            editIdx = idx;
+            document.getElementById('form-modal').style.display = 'flex';
+            if(idx > -1) {
+                const w = data[idx];
+                document.getElementById('f-title').value = w.title;
+                document.getElementById('f-en').value = w.en;
+                document.getElementById('f-si').value = w.si;
+                document.getElementById('f-link').value = w.link;
+                tempFiles = w.imgs;
+                document.getElementById('m-title').innerText = "Update Work";
+            } else {
+                document.getElementById('f-title').value = '';
+                document.getElementById('f-en').value = '';
+                document.getElementById('f-si').value = '';
+                document.getElementById('f-link').value = '';
+                document.getElementById('pre-area').innerHTML = '';
+                tempFiles = [];
+                document.getElementById('m-title').innerText = "Add New Work";
+            }
+        }
+
+        function delWork(i) { if(confirm("Delete?")) { data.splice(i,1); localStorage.setItem(DB, JSON.stringify(data)); draw(); } }
+        function closeModals() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+        function toggleLang() {
+            const b = document.getElementById('l-btn');
+            const isSi = b.innerText.includes("සිංහල");
+            updateUI(isSi);
+            b.innerText = isSi ? "English / සිං" : "සිංහල / EN";
+        }
+        function updateUI(isSi) {
+            document.querySelectorAll('.lang-en').forEach(e => e.style.display = isSi ? 'none' : 'block');
+            document.querySelectorAll('.lang-si').forEach(e => e.style.display = isSi ? 'block' : 'none');
+        }
+    </script>
+</body>
+</html>
